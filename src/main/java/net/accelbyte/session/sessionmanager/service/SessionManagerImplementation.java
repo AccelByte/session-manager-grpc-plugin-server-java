@@ -35,9 +35,10 @@ public class SessionManagerImplementation extends SessionManagerGrpc.SessionMana
     public void onSessionCreated(SessionCreatedRequest request,
         StreamObserver<SessionResponse> responseObserver) {
         
-        GameSession gameSession = request.getSession();
-        gameSession.getSession().getAttributes().getFieldsMap()
-            .put("SAMPLE", Value.newBuilder().setStringValue("value from GRPC server").build());
+        // Protobuf messages are immutable: add the attribute through a builder.
+        GameSession.Builder gameSession = request.getSession().toBuilder();
+        gameSession.getSessionBuilder().getAttributesBuilder()
+            .putFields("SAMPLE", Value.newBuilder().setStringValue("value from GRPC server").build());
 
         SessionResponse response = SessionResponse.newBuilder()
             .setSession(gameSession)
@@ -72,14 +73,15 @@ public class SessionManagerImplementation extends SessionManagerGrpc.SessionMana
     public void onPartyCreated(PartyCreatedRequest request,
         StreamObserver<PartyResponse> responseObserver) {
 
-        PartySession gameSession = request.getSession();
-        log.info("Party session id: " + gameSession.getSession().getId());
+        log.info("Party session id: " + request.getSession().getSession().getId());
 
-        gameSession.getSession().getAttributes().getFieldsMap()
-            .put("PARTY_SAMPLE", Value.newBuilder().setStringValue("party value from GRPC server").build());
+        // Protobuf messages are immutable: add the attribute through a builder.
+        PartySession.Builder partySession = request.getSession().toBuilder();
+        partySession.getSessionBuilder().getAttributesBuilder()
+            .putFields("PARTY_SAMPLE", Value.newBuilder().setStringValue("party value from GRPC server").build());
 
         PartyResponse response = PartyResponse.newBuilder()
-            .setSession(gameSession)
+            .setSession(partySession)
             .build();
 
         responseObserver.onNext(response);
