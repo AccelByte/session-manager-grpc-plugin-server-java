@@ -43,6 +43,8 @@
                     <includeMdcKeyName>ags.trace_id</includeMdcKeyName>
                     <includeMdcKeyName>extend.operation</includeMdcKeyName>
                     <includeMdcKeyName>rpc.method</includeMdcKeyName>
+                    <includeMdcKeyName>ags.session.id</includeMdcKeyName>
+                    <includeMdcKeyName>extend.session.member_count</includeMdcKeyName>
                 </mdc>
 
                 <stackTrace>

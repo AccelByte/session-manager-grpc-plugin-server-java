@@ -68,5 +68,9 @@ public final class Telemetry {
     public static final AttributeKey<String> EXTEND_OPERATION =
             AttributeKey.stringKey("extend.operation");
 
+    /** The number of members in a game or party session. */
+    public static final AttributeKey<Long> EXTEND_SESSION_MEMBER_COUNT =
+            AttributeKey.longKey("extend.session.member_count");
+
     // Add keys for the entities this app owns here, named extend.<entity>.<field>.
 }
